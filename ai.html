@@ -827,49 +827,28 @@
 
             <!-- Dashboard Page -->
             <div id="dashboard-page" class="page-content">
-                <!-- Budget Alerts -->
-                <div class="alert alert-warning">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    You've exceeded your food budget by ₹1,500. Consider adjusting your spending.
-                </div>
-                <div class="alert alert-info">
-                    <i class="fas fa-info-circle"></i>
-                    You're on track to save ₹5,000 this month based on your current spending patterns.
-                </div>
-
+                <p class="alert alert-info" id="budgetStatus"></p>
                 <!-- Dashboard Cards -->
                 <div class="dashboard-cards">
                     <div class="card savings-card">
                         <h3>Total Savings This Month</h3>
                         <div class="amount">₹8,245</div>
-                        <div class="trend up">
-                            <i class="fas fa-arrow-up"></i>
-                            <span>12% from last month</span>
-                        </div>
+
                     </div>
                     <div class="card">
                         <h3>Monthly Income</h3>
                         <div class="amount">₹25,000</div>
-                        <div class="trend up">
-                            <i class="fas fa-arrow-up"></i>
-                            <span>5% from last month</span>
-                        </div>
+
                     </div>
                     <div class="card">
                         <h3>Monthly Expenses</h3>
                         <div class="amount">₹16,755</div>
-                        <div class="trend down">
-                            <i class="fas fa-arrow-down"></i>
-                            <span>3% from last month</span>
-                        </div>
+
                     </div>
                     <div class="card">
                         <h3>Savings Rate</h3>
                         <div class="amount">33%</div>
-                        <div class="trend up">
-                            <i class="fas fa-arrow-up"></i>
-                            <span>4% from last month</span>
-                        </div>
+
                     </div>
                 </div>
 
@@ -949,15 +928,11 @@
                     <canvas id="savingsChart"></canvas>
                 </div>
                 <div class="chart-card">
-                    <h3>Predictive Spending Analysis</h3>
+                    <h3>Monthly spending comparison</h3>
                     <canvas id="predictiveChart"></canvas>
                 </div>
                 <div class="card">
-                    <h3>Spending Insights</h3>
-                    <p><i class="fas fa-utensils"></i> Your food spending is 15% higher than last month. Consider cooking at home more often.</p>
-                    <p><i class="fas fa-bus"></i> Your transportation costs have decreased by 20% compared to last month.</p>
-                    <p><i class="fas fa-piggy-bank"></i> Based on your current spending patterns, you're likely to save ₹45,000 this semester.</p>
-                </div>
+                    <h3>Spending Insights</h3><p id="insights"></p></div>
             </div>
 
             <!-- Goals Page -->
@@ -975,63 +950,9 @@
             <div id="budgets-page" class="page-content hidden">
                 <div class="card">
                     <h3>Monthly Budgets</h3>
-                    <p>Set spending limits for different categories to manage your expenses effectively.</p>
-                    
-                    <div class="budget-progress">
-                        <div class="budget-item">
-                            <div class="budget-header">
-                                <span class="budget-category">Food & Dining</span>
-                                <span class="budget-amount">₹4,250 / ₹5,000</span>
-                            </div>
-                            <div class="budget-bar">
-                                <div class="budget-progress-value" style="width: 85%; background-color: #ff6b6b;"></div>
-                            </div>
-                        </div>
-                        
-                        <div class="budget-item">
-                            <div class="budget-header">
-                                <span class="budget-category">Transportation</span>
-                                <span class="budget-amount">₹1,200 / ₹2,000</span>
-                            </div>
-                            <div class="budget-bar">
-                                <div class="budget-progress-value" style="width: 60%; background-color: #ffd166;"></div>
-                            </div>
-                        </div>
-                        
-                        <div class="budget-item">
-                            <div class="budget-header">
-                                <span class="budget-category">Entertainment</span>
-                                <span class="budget-amount">₹2,500 / ₹3,000</span>
-                            </div>
-                            <div class="budget-bar">
-                                <div class="budget-progress-value" style="width: 83%; background-color: #06d6a0;"></div>
-                            </div>
-                        </div>
-                        
-                        <div class="budget-item">
-                            <div class="budget-header">
-                                <span class="budget-category">Housing</span>
-                                <span class="budget-amount">₹8,000 / ₹8,000</span>
-                            </div>
-                            <div class="budget-bar">
-                                <div class="budget-progress-value" style="width: 100%; background-color: #118ab2;"></div>
-                            </div>
-                        </div>
-                        
-                        <div class="budget-item">
-                            <div class="budget-header">
-                                <span class="budget-category">Miscellaneous</span>
-                                <span class="budget-amount">₹805 / ₹1,500</span>
-                            </div>
-                            <div class="budget-bar">
-                                <div class="budget-progress-value" style="width: 54%; background-color: #9d4edd;"></div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <button class="btn btn-primary" style="margin-top: 20px;">
-                        <i class="fas fa-edit"></i> Edit Budgets
-                    </button>
+                    <p id="budgetSummary"></p>
+                    <progress id="budgetBar" style="width:100%"></progress>
+                    <button class="btn btn-primary" onclick="showPage('settings'); document.getElementById('profile-budget').focus()">Edit monthly budget</button>
                 </div>
             </div>
 
@@ -1046,7 +967,7 @@
                         </div>
                         <div class="form-group">
                             <label for="profile-email">Email</label>
-                            <input type="email" id="profile-email" placeholder="Enter your email">
+                            <input type="email" id="profile-email" readonly placeholder="Enter your email">
                     <small>Local demo only. Use fictional data and a disposable password. Entries are stored unencrypted in this browser.</small>
                         </div>
                         <div class="form-group">
@@ -1059,7 +980,7 @@
                         </div>
                         <div class="form-group">
                             <label for="profile-currency">Currency</label>
-                            <select id="profile-currency">
+                            <select id="profile-currency" disabled>
                                 <option value="INR">Indian Rupee (₹)</option>
                                 <option value="USD">US Dollar ($)</option>
                                 <option value="EUR">Euro (€)</option>
@@ -1176,7 +1097,7 @@
                 </div>
                 <div class="form-group">
                     <label for="amount">Amount (₹)</label>
-                    <input type="number" id="amount" placeholder="Enter amount" step="0.01" required>
+                    <input type="number" min="0.01" id="amount" placeholder="Enter amount" step="0.01" required>
                 </div>
                 <div class="form-group">
                     <label for="category">Category</label>
@@ -1211,11 +1132,11 @@
                 </div>
                 <div class="form-group">
                     <label for="targetAmount">Target Amount (₹)</label>
-                    <input type="number" id="targetAmount" placeholder="Enter target amount" step="0.01" required>
+                    <input type="number" min="0.01" id="targetAmount" placeholder="Enter target amount" step="0.01" required>
                 </div>
                 <div class="form-group">
                     <label for="currentAmount">Current Amount (₹)</label>
-                    <input type="number" id="currentAmount" placeholder="Enter current amount" step="0.01" required>
+                    <input type="number" min="0" id="currentAmount" placeholder="Enter current amount" step="0.01" required>
                 </div>
                 <div class="form-group">
                     <label for="deadline">Target Date</label>
@@ -1306,6 +1227,7 @@
             document.getElementById('app').classList.remove('hidden');
             
             // Load user data
+            showPage("dashboard");
             loadUserData();
             updateUI();
         }
@@ -1537,6 +1459,8 @@
         
         function loadUserData() {
             if (currentUser) {
+                transactions = [];
+                goals = [];
                 // Load transactions
                 const userTransactions = localStorage.getItem("ai-project:" + `transactions_${currentUser.email}`);
                 if (userTransactions) {
@@ -1564,7 +1488,9 @@
         
         function updateUI() {
             loadTransactions();
+            loadAllTransactions();
             loadGoals();
+            loadAllGoals();
             calculateSavings();
             initCharts();
         }
@@ -1632,7 +1558,7 @@
                         <i class="fas ${getCategoryIcon(transaction.category)}"></i>
                     </div>
                     <div class="transaction-details">
-                        <h4>${transaction.description}</h4>
+                        <h4></h4>
                         <p>${formatCategory(transaction.category)} • ${displayDate}</p>
                     </div>
                 </div>
@@ -1641,6 +1567,7 @@
                 </div>
             `;
             
+            transactionItem.querySelector('h4').textContent = transaction.description;
             return transactionItem;
         }
         
@@ -1683,7 +1610,7 @@
             
             goalItem.innerHTML = `
                 <div class="goal-header">
-                    <div class="goal-title">${goal.description}</div>
+                    <div class="goal-title"></div>
                     <div class="goal-amount">₹${goal.targetAmount.toLocaleString('en-IN')}</div>
                 </div>
                 <div class="progress-bar">
@@ -1696,65 +1623,64 @@
                 <div class="goal-deadline">Target date: ${formattedDeadline}</div>
             `;
             
+            goalItem.querySelector('.goal-title').textContent = goal.description;
             return goalItem;
         }
         
-        function calculateSavings() {
-            const totalIncome = transactions
-                .filter(t => t.type === 'income')
-                .reduce((sum, t) => sum + t.amount, 0);
-                
-            const totalExpenses = transactions
-                .filter(t => t.type === 'expense')
-                .reduce((sum, t) => sum + t.amount, 0);
-                
-            const savings = totalIncome - totalExpenses;
-            const savingsRate = totalIncome > 0 ? (savings / totalIncome) * 100 : 0;
-            
-            // Update the savings card
-            const savingsCard = document.querySelector('.savings-card .amount');
-            if (savingsCard) {
-                savingsCard.textContent = `₹${savings.toLocaleString('en-IN')}`;
-            }
-            
-            const savingsTrend = document.querySelector('.savings-card .trend span');
-            if (savingsTrend) {
-                savingsTrend.textContent = `${Math.round(savingsRate)}% savings rate`;
-            }
-            
-            // Update income and expense cards
-            const incomeCard = document.querySelectorAll('.card .amount')[1];
-            if (incomeCard) {
-                incomeCard.textContent = `₹${totalIncome.toLocaleString('en-IN')}`;
-            }
-            
-            const expenseCard = document.querySelectorAll('.card .amount')[2];
-            if (expenseCard) {
-                expenseCard.textContent = `₹${totalExpenses.toLocaleString('en-IN')}`;
-            }
-            
-            const savingsRateCard = document.querySelectorAll('.card .amount')[3];
-            if (savingsRateCard) {
-                savingsRateCard.textContent = `${Math.round(savingsRate)}%`;
-            }
+        function monthKey(offset = 0) {
+            const now = new Date();
+            const date = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+            return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0');
         }
-        
+
+        function total(month, type, category) {
+            return transactions.filter(t => t.date.startsWith(month) && t.type === type &&
+                (!category || t.category === category)).reduce((sum, t) => sum + t.amount, 0);
+        }
+
+        const categories = ['food', 'transport', 'entertainment', 'housing', 'misc'];
+        const rupees = n => '₹' + n.toLocaleString('en-IN', {maximumFractionDigits: 2});
+
+        function calculateSavings() {
+            const month = monthKey();
+            const income = total(month, 'income');
+            const spent = total(month, 'expense');
+            const savings = income - spent;
+            const rate = income ? Math.round(100 * savings / income) + '%' : '—';
+            const amounts = [rupees(savings), rupees(income), rupees(spent), rate];
+            document.querySelectorAll('.dashboard-cards .amount').forEach((el, i) => el.textContent = amounts[i]);
+            document.querySelectorAll('.summary-card .amount').forEach((el, i) =>
+                el.textContent = rupees(total(month, 'expense', categories[i])));
+            const limit = currentUser.monthlyBudget || 15000;
+            const summary = rupees(spent) + ' spent of ' + rupees(limit) + ' this month. ' +
+                rupees(Math.abs(limit - spent)) + (spent > limit ? ' over budget.' : ' remaining.');
+            for (const id of ['budgetStatus','budgetSummary','insights']) document.getElementById(id).textContent = summary;
+            const bar = document.getElementById('budgetBar');
+            bar.max = limit;
+            bar.value = spent;
+        }
+
         function initCharts() {
-            // Income vs Expense Chart
+            if (!window.Chart) return;
+            const months = Array.from({length: 6}, (_, i) => monthKey(i - 5));
+            const income = months.map(m => total(m, 'income'));
+            const expenses = months.map(m => total(m, 'expense'));
+            const distribution = categories.map(c => total(monthKey(), 'expense', c));
+                        // Income vs Expense Chart
             const incomeExpenseCtx = document.getElementById('incomeExpenseChart');
             if (incomeExpenseCtx) {
                 Chart.getChart(incomeExpenseCtx)?.destroy();
                 new Chart(incomeExpenseCtx.getContext('2d'), {
                     type: 'bar',
                     data: {
-                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        labels: months,
                         datasets: [{
                             label: 'Income',
-                            data: [22000, 24000, 23000, 24500, 25000, 25000],
+                            data: income,
                             backgroundColor: '#2ec4b6',
                         }, {
                             label: 'Expenses',
-                            data: [18000, 19000, 18500, 17500, 16755, 16000],
+                            data: expenses,
                             backgroundColor: '#ff6b6b',
                         }]
                     },
@@ -1788,7 +1714,7 @@
                     data: {
                         labels: ['Food', 'Transport', 'Entertainment', 'Housing', 'Misc'],
                         datasets: [{
-                            data: [4250, 1200, 2500, 8000, 805],
+                            data: distribution,
                             backgroundColor: [
                                 '#ff6b6b',
                                 '#ffd166',
@@ -1821,10 +1747,10 @@
                 new Chart(savingsCtx.getContext('2d'), {
                     type: 'line',
                     data: {
-                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        labels: months,
                         datasets: [{
                             label: 'Monthly Savings',
-                            data: [4000, 5000, 4500, 7000, 8245, 9000],
+                            data: income.map((v,i) => v - expenses[i]),
                             borderColor: '#4361ee',
                             tension: 0.1,
                             fill: false
@@ -1861,11 +1787,11 @@
                         labels: ['Food', 'Transport', 'Entertainment', 'Housing', 'Misc'],
                         datasets: [{
                             label: 'Current Month',
-                            data: [4250, 1200, 2500, 8000, 805],
+                            data: distribution,
                             backgroundColor: '#4361ee',
                         }, {
-                            label: 'Next Month (Predicted)',
-                            data: [4800, 1100, 2200, 8000, 900],
+                            label: 'Previous Month',
+                            data: categories.map(c => total(monthKey(-1), 'expense', c)),
                             backgroundColor: '#f72585',
                         }]
                     },
@@ -1874,7 +1800,7 @@
                         plugins: {
                             title: {
                                 display: true,
-                                text: 'Current vs Predicted Spending (₹)'
+                                text: 'Current vs Previous Spending (₹)'
                             }
                         },
                         scales: {
@@ -1925,6 +1851,7 @@
         
         function saveProfile() {
             if (currentUser) {
+                if (!(Number(document.getElementById('profile-budget').value) > 0)) return alert('Enter a positive budget.');
                 currentUser.name = document.getElementById('profile-name').value;
                 currentUser.email = document.getElementById('profile-email').value;
                 currentUser.phone = document.getElementById('profile-phone').value;
@@ -1943,6 +1870,7 @@
                 document.getElementById('user-name').textContent = currentUser.name;
                 document.getElementById('user-avatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.name)}&background=4361ee&color=fff`;
                 
+                updateUI();
                 alert('Profile updated successfully!');
             }
         }
@@ -1974,11 +1902,11 @@
             let csvContent = "Type,Description,Amount,Category,Date\n";
             
             transactions.forEach(transaction => {
-                csvContent += `${transaction.type},${transaction.description},${transaction.amount},${transaction.category},${transaction.date}\n`;
+                csvContent += `${transaction.type},"${transaction.description.replace(/^[=+@-]/, c => "\u0027"+c).replaceAll('"', '""')}",${transaction.amount},${transaction.category},${transaction.date}\n`;
             });
             
             // Create download link
-            const encodedUri = encodeURI("data:text/csv;charset=utf-8," + csvContent);
+            const encodedUri = "data:text/csv;charset=utf-8," + encodeURIComponent(csvContent);
             const link = document.createElement("a");
             link.setAttribute("href", encodedUri);
             link.setAttribute("download", "financial_data.csv");
