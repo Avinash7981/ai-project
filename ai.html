@@ -717,6 +717,7 @@
             <div class="form-group">
                 <label for="email">Email</label>
                 <input type="email" id="email" placeholder="Enter your email">
+                    <small>Local demo only. Use fictional data and a disposable password. Entries are stored unencrypted in this browser.</small>
             </div>
             <div class="form-group">
                 <label for="password">Password</label>
@@ -736,10 +737,12 @@
             <div class="form-group">
                 <label for="reg-name">Full Name</label>
                 <input type="text" id="reg-name" placeholder="Enter your full name">
+                    <small>Demo only. Use fictional data and a disposable password.</small>
             </div>
             <div class="form-group">
                 <label for="reg-email">Email</label>
                 <input type="email" id="reg-email" placeholder="Enter your email">
+                    <small>Local demo only. Use fictional data and a disposable password. Entries are stored unencrypted in this browser.</small>
             </div>
             <div class="form-group">
                 <label for="reg-password">Password</label>
@@ -1044,6 +1047,7 @@
                         <div class="form-group">
                             <label for="profile-email">Email</label>
                             <input type="email" id="profile-email" placeholder="Enter your email">
+                    <small>Local demo only. Use fictional data and a disposable password. Entries are stored unencrypted in this browser.</small>
                         </div>
                         <div class="form-group">
                             <label for="profile-phone">Phone Number</label>
@@ -1256,19 +1260,19 @@
         
         function loadDataFromStorage() {
             // Load users from localStorage
-            const storedUsers = localStorage.getItem('financeUsers');
+            const storedUsers = localStorage.getItem("ai-project:" + 'financeUsers');
             if (storedUsers) {
                 users = JSON.parse(storedUsers);
             }
             
             // Load transactions and goals for current user if logged in
             if (currentUser) {
-                const userTransactions = localStorage.getItem(`transactions_${currentUser.email}`);
+                const userTransactions = localStorage.getItem("ai-project:" + `transactions_${currentUser.email}`);
                 if (userTransactions) {
                     transactions = JSON.parse(userTransactions);
                 }
                 
-                const userGoals = localStorage.getItem(`goals_${currentUser.email}`);
+                const userGoals = localStorage.getItem("ai-project:" + `goals_${currentUser.email}`);
                 if (userGoals) {
                     goals = JSON.parse(userGoals);
                 }
@@ -1276,7 +1280,7 @@
         }
         
         function checkLoginStatus() {
-            const loggedInUser = localStorage.getItem('currentUser');
+            const loggedInUser = localStorage.getItem("ai-project:" + 'currentUser');
             if (loggedInUser) {
                 currentUser = JSON.parse(loggedInUser);
                 showApp();
@@ -1319,7 +1323,7 @@
             const user = users.find(u => u.email === email && u.password === password);
             if (user) {
                 currentUser = user;
-                localStorage.setItem('currentUser', JSON.stringify(user));
+                localStorage.setItem("ai-project:" + 'currentUser', JSON.stringify(user));
                 showApp();
             } else {
                 alert('Invalid email or password');
@@ -1358,10 +1362,10 @@
             };
             
             users.push(newUser);
-            localStorage.setItem('financeUsers', JSON.stringify(users));
+            localStorage.setItem("ai-project:" + 'financeUsers', JSON.stringify(users));
             
             currentUser = newUser;
-            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            localStorage.setItem("ai-project:" + 'currentUser', JSON.stringify(newUser));
             
             // Initialize empty transactions and goals for new user
             transactions = [];
@@ -1373,7 +1377,7 @@
         
         function logout() {
             currentUser = null;
-            localStorage.removeItem('currentUser');
+            localStorage.removeItem("ai-project:" + 'currentUser');
             showLogin();
         }
         
@@ -1534,13 +1538,13 @@
         function loadUserData() {
             if (currentUser) {
                 // Load transactions
-                const userTransactions = localStorage.getItem(`transactions_${currentUser.email}`);
+                const userTransactions = localStorage.getItem("ai-project:" + `transactions_${currentUser.email}`);
                 if (userTransactions) {
                     transactions = JSON.parse(userTransactions);
                 }
                 
                 // Load goals
-                const userGoals = localStorage.getItem(`goals_${currentUser.email}`);
+                const userGoals = localStorage.getItem("ai-project:" + `goals_${currentUser.email}`);
                 if (userGoals) {
                     goals = JSON.parse(userGoals);
                 }
@@ -1553,8 +1557,8 @@
         
         function saveUserData() {
             if (currentUser) {
-                localStorage.setItem(`transactions_${currentUser.email}`, JSON.stringify(transactions));
-                localStorage.setItem(`goals_${currentUser.email}`, JSON.stringify(goals));
+                localStorage.setItem("ai-project:" + `transactions_${currentUser.email}`, JSON.stringify(transactions));
+                localStorage.setItem("ai-project:" + `goals_${currentUser.email}`, JSON.stringify(goals));
             }
         }
         
@@ -1739,6 +1743,7 @@
             // Income vs Expense Chart
             const incomeExpenseCtx = document.getElementById('incomeExpenseChart');
             if (incomeExpenseCtx) {
+                Chart.getChart(incomeExpenseCtx)?.destroy();
                 new Chart(incomeExpenseCtx.getContext('2d'), {
                     type: 'bar',
                     data: {
@@ -1777,6 +1782,7 @@
             // Expense Distribution Chart
             const expenseCtx = document.getElementById('expenseChart');
             if (expenseCtx) {
+                Chart.getChart(expenseCtx)?.destroy();
                 new Chart(expenseCtx.getContext('2d'), {
                     type: 'doughnut',
                     data: {
@@ -1811,6 +1817,7 @@
             // Savings Trend Chart
             const savingsCtx = document.getElementById('savingsChart');
             if (savingsCtx) {
+                Chart.getChart(savingsCtx)?.destroy();
                 new Chart(savingsCtx.getContext('2d'), {
                     type: 'line',
                     data: {
@@ -1847,6 +1854,7 @@
             // Predictive Analytics Chart
             const predictiveCtx = document.getElementById('predictiveChart');
             if (predictiveCtx) {
+                Chart.getChart(predictiveCtx)?.destroy();
                 new Chart(predictiveCtx.getContext('2d'), {
                     type: 'bar',
                     data: {
@@ -1927,8 +1935,8 @@
                 const userIndex = users.findIndex(u => u.email === currentUser.email);
                 if (userIndex !== -1) {
                     users[userIndex] = currentUser;
-                    localStorage.setItem('financeUsers', JSON.stringify(users));
-                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    localStorage.setItem("ai-project:" + 'financeUsers', JSON.stringify(users));
+                    localStorage.setItem("ai-project:" + 'currentUser', JSON.stringify(currentUser));
                 }
                 
                 // Update UI
@@ -1953,8 +1961,8 @@
                 const userIndex = users.findIndex(u => u.email === currentUser.email);
                 if (userIndex !== -1) {
                     users[userIndex] = currentUser;
-                    localStorage.setItem('financeUsers', JSON.stringify(users));
-                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    localStorage.setItem("ai-project:" + 'financeUsers', JSON.stringify(users));
+                    localStorage.setItem("ai-project:" + 'currentUser', JSON.stringify(currentUser));
                 }
                 
                 alert('Notification preferences saved!');
