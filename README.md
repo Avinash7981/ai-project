@@ -2,7 +2,11 @@
 
 [Open the live demo](https://avinash7981.github.io/ai-project/)
 
-Track income, expenses and savings goals in Indian rupees. The dashboard shows the current calendar month. Analytics compares six months of activity and breaks spending down by category.
+Track income, spending and savings goals in rupees. Compare monthly totals and see where your money goes.
+
+![Student Finance Manager — Six example transactions show how a ₹15,000 allowance becomes ₹7,500 in savings.](docs/screenshots/student-finance-manager.png)
+
+*Six example transactions show how a ₹15,000 allowance becomes ₹7,500 in savings.*
 
 ## Technology stack
 
